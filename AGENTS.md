@@ -216,7 +216,7 @@ reflection-free and TinyGo-sized. A module targets `wasm`/TinyGo first, so it fo
 - Runner: `gotest`, never `go test` directly (once installed via
   `go install github.com/webtyp/devflow/cmd/gotest@latest`).
 - A module's own tests build its `*orm.DB` over `storage/mem` (`orm.New(mem.New())`), drive
-  `MountOps` against `router/mock` (satisfies `router.OpRegistry`), and exercise the `view.Presenter`
+  `MountOps` against `router/backend/mock` (satisfies `router.OpRegistry`), and exercise the `view.Presenter`
   against `view/conformance`'s `FakeCaller` or a hand-rolled fake `router.Caller` — never a concrete
   DB, transport, or renderer.
 - Tests live in `tests/` (package `tests`, external — exercises only the exported API), per the

@@ -5,7 +5,7 @@ import (
 
 	"webtyp.com/model"
 	"webtyp.com/orm"
-	mockrouter "webtyp.com/router/mock"
+	mockrouter "webtyp.com/router/backend/mock"
 	"webtyp.com/storage/mem"
 	sitemanager "github.com/veltylabs/site_manager"
 )
