@@ -5,7 +5,7 @@ go 1.26.8
 require (
 	webtyp.com/ddl v0.0.62
 	webtyp.com/fmt v1.0.4
-	webtyp.com/model v0.2.30
+	webtyp.com/model v0.2.31
 	webtyp.com/orm v0.12.45
 	webtyp.com/router v0.5.17
 	webtyp.com/time v0.6.8
