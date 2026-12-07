@@ -11,7 +11,7 @@ require (
 	webtyp.com/time v0.6.8
 )
 
-require webtyp.com/storage v0.2.8
+require webtyp.com/storage v0.2.9
 
 require (
 	webtyp.com/calendar v0.1.0 // indirect
