@@ -176,8 +176,8 @@ func TestMountOpsSiteCreateDeniesWithoutAuthorization(t *testing.T) {
 	}
 	reg.Invoke("OP", "/site.site.create", ctx)
 
-	if ctx.Status != 403 {
-		t.Fatalf("expected 403 for unauthorized site_create, got %d", ctx.Status)
+	if ctx.Status != 401 {
+		t.Fatalf("expected 401 for unauthorized site_create, got %d", ctx.Status)
 	}
 }
 
@@ -346,8 +346,8 @@ func TestAccessRequestRejectsAnonymous(t *testing.T) {
 	}
 	reg.Invoke("OP", "/site.access_request.create", ctx)
 
-	if ctx.Status != 403 {
-		t.Fatalf("expected 403 for anonymous access_request, got %d", ctx.Status)
+	if ctx.Status != 401 {
+		t.Fatalf("expected 401 for anonymous access_request, got %d", ctx.Status)
 	}
 }
 

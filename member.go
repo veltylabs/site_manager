@@ -51,9 +51,8 @@ func (m *Module) SitesOf(userID string) ([]Site, error) {
 	if userID == "" {
 		return []Site{}, nil
 	}
-	members, err := ReadAllSiteMember(
-		m.db.Query(&SiteMember{}).Where(SiteMember_.UserId).Eq(userID),
-	)
+	var members SiteMemberList
+	err := m.db.Query(&SiteMember{}).Where(SiteMember_.UserId).Eq(userID).ReadList(&members)
 	if err != nil {
 		return nil, err
 	}

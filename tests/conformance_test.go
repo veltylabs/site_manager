@@ -230,7 +230,8 @@ func TestAcceptAccessRequestCreatesNoMembers(t *testing.T) {
 		t.Fatalf("AcceptRequest failed: %v", err)
 	}
 
-	members, err := sitemanager.ReadAllSiteMember(db.Query(&sitemanager.SiteMember{}))
+	var members sitemanager.SiteMemberList
+	err = db.Query(&sitemanager.SiteMember{}).ReadList(&members)
 	if err != nil {
 		t.Fatalf("query members failed: %v", err)
 	}

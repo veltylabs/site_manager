@@ -36,11 +36,12 @@ func (m *Module) MarkDirty(siteID string) error {
 //
 // Ejemplo: sites, err := m.DirtySites()
 func (m *Module) DirtySites() (SiteList, error) {
-	return ReadAllSite(
-		m.db.Query(&Site{}).
-			Where(Site_.Dirty).Eq(true).
-			Where(Site_.Status).Neq(int64(StatusSuspended)),
-	)
+	var list SiteList
+	err := m.db.Query(&Site{}).
+		Where(Site_.Dirty).Eq(true).
+		Where(Site_.Status).Neq(int64(StatusSuspended)).
+		ReadList(&list)
+	return list, err
 }
 
 // MarkPublished registra una publicación exitosa: limpia Dirty, guarda cuándo y

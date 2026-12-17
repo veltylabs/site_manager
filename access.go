@@ -35,11 +35,11 @@ func (m *Module) Request(email, name, message string) (req AccessRequest, create
 		return AccessRequest{}, false, ErrInvalidData
 	}
 
-	pending, err := ReadAllAccessRequest(
-		m.db.Query(&AccessRequest{}).
-			Where(AccessRequest_.Email).Eq(email).
-			Where(AccessRequest_.Status).Eq(int64(RequestPending)),
-	)
+	var pending AccessRequestList
+	err = m.db.Query(&AccessRequest{}).
+		Where(AccessRequest_.Email).Eq(email).
+		Where(AccessRequest_.Status).Eq(int64(RequestPending)).
+		ReadList(&pending)
 	if err == nil && len(pending) > 0 {
 		return *pending[0], false, nil
 	}
@@ -82,10 +82,10 @@ func (m *Module) AcceptRequest(id string) error {
 //
 // Ejemplo: reqs, err := m.PendingRequests()
 func (m *Module) PendingRequests() ([]AccessRequest, error) {
-	rows, err := ReadAllAccessRequest(
-		m.db.Query(&AccessRequest{}).
-			Where(AccessRequest_.Status).Eq(int64(RequestPending)),
-	)
+	var rows AccessRequestList
+	err := m.db.Query(&AccessRequest{}).
+		Where(AccessRequest_.Status).Eq(int64(RequestPending)).
+		ReadList(&rows)
 	if err != nil {
 		return nil, err
 	}
